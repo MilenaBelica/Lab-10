@@ -1,5 +1,6 @@
 ﻿#include <iostream>
 #include <stdio.h>
+#include <stdlib.h> // cls do czyszczenia ekranu
 using namespace std;
 
 void insertNode(int key, string data);
@@ -8,6 +9,7 @@ void deleteNode();
 void displayListToChoose();
 int deleteElement(int numer);
 void deleteElement2(Node* elementToRemove);
+void elementToModificate(int ToModificate);
 
 
 
@@ -49,6 +51,7 @@ int menu() {
     cout << "1  - dodaj nowy element " << endl;
     cout << "2  - usun element" << endl;
     cout << "3  - pokaz liste" << endl;
+    cout << "4  - zmodyfikuj element" << endl;
     cout << "9  - wyjdz z programu" << endl;
 }
 void displayListToChoose() {
@@ -78,14 +81,47 @@ void deleteElement2(Node* elementToRemove) {
     if (elementToRemove == head && elementToRemove->next == nullptr) {
         head = nullptr;
         LastAdded = nullptr;
+        delete elementToRemove; // zwalniamy pamiec w liscie, za pomocą delete
     }
     else if (elementToRemove == head && elementToRemove->next != nullptr) {
         head = head->next;
+        delete elementToRemove;
     }
-    else if(elementToRemove ==LastAdded ){ //TU SKOŃCZYŁAM, PODPUNKT # DO PDFA
-        LastAdded = elementToRemove
+    else if (elementToRemove == LastAdded) {
+        Node* element = head;
+        while (element != LastAdded) {
+            element = element->next;
+        }
+        element->next = nullptr;
+        LastAdded = element;
+        delete elementToRemove;
+    }
+    else {
+        Node* element = head;
+        while (element != elementToRemove) {
+            element = element->next;
+        }
+        element->next = elementToRemove->next;
+        delete elementToRemove;
+    }
 
 }
+void elementToModificate(int ToModificate) {
+    Node* Modificate = head;
+    for (int i = 1; i < ToModificate; i++) {
+        Modificate = Modificate->next;
+    }
+    cout << "Podaj nowa wartosc dla key: " << endl;
+        int newKey;
+        cin >> newKey;
+    cout << "Podaj nowa wartosc dla data: " << endl;
+        string newData;
+        cin >> newData;
+
+        Modificate->key = newKey;
+        Modificate->data = newData;
+}
+
 
 
 int main() {
@@ -118,9 +154,8 @@ int main() {
         int numer;
         cin >> numer;
         Node* elementToRemove = deleteElement(numer);
-        deleteElement2(Node * elementToRemove);
-
-
+        deleteElement2(Node* elementToRemove);
+        displayList();
         break;
     }
     case 3: {
@@ -128,12 +163,21 @@ int main() {
         displayList();
         break;
     }
+    case 4: {
+        cout << "Ktory element chcesz zmodyfikowac?" << endl;
+        displayListToChoose();
+        int ToModificate;
+        cin >> ToModificate;
+        elementToModificate(ToModificate);
+        cout << "Aktualizacja listy: " << endl;
+        displayListToChoose();
+    }
     case 9: {
         return 0;
     }
-   
-    
-
+          cout << "Aby przejsc dalej, wcisnij enter ( albo 2 razy :) ): ";
+          cin.ignore();
+          cin.get();
     
 }
 
